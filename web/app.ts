@@ -1,3 +1,4 @@
+import { connectTriage } from './triage';
 import { OwnerDesk, RuleError } from '../src/approvals';
 import { requests, sample } from '../src/sample';
 import { facade } from './facade';
@@ -144,6 +145,7 @@ root.addEventListener('click', (event) => {
       expectedRevision: Number(root.dataset.revision),
     });
     render('Repair ' + result.status + '. Audit trail updated.');
+    refreshTriage();
   } catch (error) {
     if (!(error instanceof RuleError)) throw error;
     const note = root.querySelector<HTMLTextAreaElement>('#note')!;
@@ -160,3 +162,9 @@ document.querySelector('#reset')!.addEventListener('click', () => {
   render('Sample requests reset.');
 });
 render();
+
+const refreshTriage = connectTriage(() => service, selected => {
+  index = selected;
+  render('Review the matching maintenance record.');
+  root.scrollIntoView({ block: 'start' });
+});

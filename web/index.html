@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Owner desk · Betoch</title>
+    <title>AI-native property management · Betoch</title>
     <meta
       name="description"
-      content="Review property maintenance requests, test owner permissions and trace a decision."
+      content="Classify a maintenance message on device and review a matching quote as its property owner."
     />
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./app.css" />
@@ -34,6 +34,30 @@
         </nav>
       </div>
     </header>
+    <section class="wrap" id="assistant" aria-label="Maintenance assistant">
+      <div class="intro"><div>
+        <small>Betoch &nbsp; / &nbsp; AI-native property management</small>
+        <h1>Maintenance inbox</h1>
+        <p>Turn a resident’s message into a suggested category and check for an existing quote.</p>
+      </div><a href="#desk">Open owner desk ↓</a></div>
+      <div class="columns">
+        <form id="intake" class="quote">
+          <div class="inputhead"><h2>Resident message</h2>
+            <select id="building" aria-label="Request property"><option>Olive Court</option><option>Linden House</option></select>
+          </div>
+          <label for="resident">Describe the issue <small>Use fictional details</small></label>
+          <textarea id="resident" maxlength="600" rows="4" aria-describedby="triage-error"></textarea>
+          <p role="alert" id="triage-error"></p>
+          <div class="examples">Examples
+            <button type="button" data-example="0">Leaking pump</button>
+            <button type="button" data-example="1">Lobby door</button>
+          </div>
+          <button class="primary" type="submit">Analyse request</button>
+        </form>
+        <section id="routing" aria-live="polite" aria-label="Triage result"></section>
+      </div>
+      <p class="model-note">Offline text classifier · Priority and quote matching use rules. No LLM, messages or dispatches.</p>
+    </section>
     <main id="desk" tabindex="-1" class="wrap">
       <noscript>Enable JavaScript to try the local demonstration.</noscript>
     </main>

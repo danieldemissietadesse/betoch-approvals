@@ -45,3 +45,33 @@ await checkBrowser(async ({ page, click, expectText, snapshot }) => {
   await page.getByRole('button', { name: 'Approve repair' }).press('Enter');
   await expectText('Repair approved');
 });
+
+await checkBrowser(async ({ page, click, expectText, snapshot }) => {
+  await expectText('Plumbing');
+  await expectText('High priority');
+  await click('Lobby door');
+  await expectText('Security');
+  await click('Review matching quote ↓');
+  await expectText('Br 2,300');
+  await expectText('Awaiting owner');
+  await click('Approve repair');
+  await expectText('Linden House / Entrance hall · AR-042 · approved');
+  await page.getByLabel('Request property').selectOption({ label: 'Olive Court' });
+  await expectText('Message changed');
+  await click('Analyse request');
+  await expectText('Manager review required');
+  assert.equal(await page.locator('#handoff').count(), 0);
+  const message = page.locator('#resident');
+  await message.fill('Flooding around the leaking water pump <img src=x onerror=alert(1)>');
+  await click('Analyse request');
+  await expectText('Urgent priority');
+  assert.equal(await page.locator('#routing img, #handoff').count(), 0);
+  await snapshot('triage');
+  await message.fill(' ');
+  await click('Analyse request');
+  await expectText('Enter a resident message.');
+  await click('Reset');
+  await expectText('Plumbing');
+  await click('Review matching quote ↓');
+  await expectText('Br 4,200');
+});

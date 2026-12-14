@@ -1,8 +1,20 @@
-# Betoch · Maintenance approvals
+# Betoch · AI-native property management
 
-[Open the owner desk](https://danieldemissie.com/showcase/betoch-approvals/) · [Review the decision rules](src/approvals.ts) · [Run the local API](#exercise-the-api)
+[Try the maintenance inbox](https://danieldemissie.com/showcase/betoch-approvals/) · [Open the owner desk](https://danieldemissie.com/showcase/betoch-approvals/#desk) · [Run the local API](#exercise-the-api)
 
-A building manager wants to repair a leaking pump. A quote for Br 4,200 needs an owner’s decision. Two owners have access to the same portal. Only one of them has authority over this repair.
+A resident reports a leaking pump. Betoch classifies the message, surfaces the likely matching ticket and hands an existing Br 4,200 quote to the correct owner for review. Try the two fictional properties to see where automated suggestions end and owner authority begins.
+
+![Betoch classifies a resident’s message and surfaces a property-specific quote.](docs/inbox.png)
+
+## Follow a request
+
+1. Edit **Describe the issue**, select **Analyse request** and inspect the category, matching words, priority and proposed next step. Use fictional examples.
+2. Select **Lobby door** and choose **Review matching quote**. The owner desk opens the Linden House ticket. A decision updates the status in both places.
+3. Change the request property to **Olive Court** while keeping the door message. Analysis now requires manager review. A mismatched property or unsupported issue cannot open a quote through this handoff.
+
+[The local classifier](src/triage.ts) fits a multinomial Naive Bayes model to twenty fictional English messages covering plumbing, electrical, cleaning, appliances and security. It uses equal class priors, add-one smoothing and in-vocabulary word counts. The model abstains when fewer than two distinct words support the winning category or its likelihood is less than twice the runner-up’s. It runs entirely in the browser. No external LLM receives resident text.
+
+Priority flags and quote matching are deterministic rules. The handoff requires a matching property, issue and category. Urgent flags route to manual review. Changed inputs invalidate the previous suggestion. The classifier never generates a quote, changes permissions, authorizes work or contacts anyone. This small demo can miss negation and unfamiliar phrasing. It has no validated real-world accuracy and cannot monitor emergencies.
 
 ![Betoch owner desk with the Olive Court pump repair quote, decision controls and audit trail.](docs/review.png)
 
@@ -75,6 +87,6 @@ npx playwright install chromium
 npm run check
 ```
 
-The [rule tests](tests/approvals.test.ts) exercise ownership, archived links, matching ambiguity, note validation, forged actor fields and replay. The [HTTP tests](tests/http.test.ts) start real loopback servers, including a race between two decisions. Only one may commit. The [browser suite](tests/browser.mjs) exercises both owners at 320, 390, 768 and 1440 pixels, including draft isolation, keyboard approval and HTML-like note content.
+The [triage tests](tests/triage.test.ts) cover category predictions, abstention, quote matching and urgent routing. The [rule tests](tests/approvals.test.ts) exercise ownership, archived links, matching ambiguity, note validation, forged actor fields and replay. The [HTTP tests](tests/http.test.ts) start real loopback servers, including a race between two decisions. Only one may commit. The [browser suite](tests/browser.mjs) exercises both owners at 320, 390, 768 and 1440 pixels, including draft isolation, keyboard approval and HTML-like note content.
 
-`npm run check` runs both test suites, strict TypeScript checking and a static build. With Chrome installed, `BROWSER_CHANNEL=chrome npm run check` skips the browser download. The [CI workflow](.github/workflows/checks.yml) runs on Linux with Chromium.
+`npm run check` runs the test suites, strict TypeScript checking and a static build. With Chrome installed, `BROWSER_CHANNEL=chrome npm run check` skips the browser download. The [CI example](docs/ci-example.yml) runs on Linux with Chromium.

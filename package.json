@@ -1,7 +1,7 @@
 {
   "name": "betoch-approvals",
   "version": "1.0.0",
-  "description": "Owner-scoped property maintenance decisions with a local HTTP adapter and auditable state transitions",
+  "description": "AI-native property maintenance inbox with a local text classifier and scoped owner approvals",
   "private": true,
   "type": "module",
   "engines": {
